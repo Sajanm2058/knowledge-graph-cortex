@@ -1,0 +1,2910 @@
+{
+  "artifact_type": "brain_cortex_knowledge_processing_output",
+  "artifact_version": "1.0.0",
+  "purpose": "Illustrative output of Brain/Cortex Knowledge Processing Part A consuming the combined Layer-1 evidence JSON. This is a deterministic demonstration over synthetic fixture values, not a production inference run.",
+  "input_artifact": {
+    "filename": "layer1_combined_database_stripe_hubspot_zendesk.json",
+    "artifact_type": "layer1_multi_source_output_for_brain_cortex",
+    "artifact_version": "2.0.0",
+    "extraction_run_id": "RUN_COMBINED_FIXTURE_2026_10_14_001"
+  },
+  "important_notice": {
+    "data_status": "All source record values are synthetic examples. No live PostgreSQL, Stripe, HubSpot or Zendesk tenant was queried.",
+    "processing_status": "This file demonstrates the intended Brain/Cortex output contract and conservative processing policy; confidence values are inherited from Layer 1 unless stated otherwise.",
+    "identity_policy": "Source-local identities remain distinct. Cross-source identity candidates are not merged until verified.",
+    "layer_boundary": "Layer 1 remains unchanged. Brain/Cortex output is derived and must retain links to Layer-1 evidence IDs.",
+    "graph_policy": "Type clusters and same-event-type groups are organizational/correlation candidates, not proof of identity or causality."
+  },
+  "processing_pipeline": [
+    {
+      "step": 1,
+      "name": "Validate and index evidence",
+      "actions": [
+        "index source records and observation provenance",
+        "retain source-specific IDs",
+        "carry forward synthetic/live quality flags"
+      ],
+      "output": "source_index"
+    },
+    {
+      "step": 2,
+      "name": "Resolve source-local entity identities",
+      "actions": [
+        "use source keys to maintain source-local entity instances",
+        "assign provisional canonical IDs within each source identity only"
+      ],
+      "output": "canonical_entities"
+    },
+    {
+      "step": 3,
+      "name": "Discover entity types and semantic clusters",
+      "actions": [
+        "retain Layer-1 proposed entity types",
+        "group types into provisional semantic families",
+        "do not merge entities based on type similarity"
+      ],
+      "output": "entity_type_clusters"
+    },
+    {
+      "step": 4,
+      "name": "Resolve relationships and construct graph",
+      "actions": [
+        "materialize source relationship instances as graph edges",
+        "add event-subject, actor and related-entity edges",
+        "preserve candidate status for unresolved cross-source identity edges"
+      ],
+      "output": "graph_skeleton"
+    },
+    {
+      "step": 5,
+      "name": "Correlate events and reconstruct lifecycles",
+      "actions": [
+        "order events sharing the same source-local subject",
+        "preserve timestamp semantics and quality flags",
+        "mark cross-source same-type event matches as candidates only"
+      ],
+      "output": "event_lifecycles_and_correlation_candidates"
+    },
+    {
+      "step": 6,
+      "name": "Cross-source identity mapping and conflict handling",
+      "actions": [
+        "evaluate explicit external IDs and matching evidence",
+        "defer merges for synthetic/unverified mappings",
+        "create review items for identity and time-quality uncertainties"
+      ],
+      "output": "identity_decisions_and_review_queue"
+    }
+  ],
+  "counts": {
+    "layer1_input": {
+      "source_catalog": 4,
+      "source_records": 35,
+      "observations": 332,
+      "entity_candidates": 23,
+      "entity_instances": 28,
+      "event_candidates": 15,
+      "event_instances": 16,
+      "relationship_candidates": 20,
+      "relationship_instances": 21,
+      "atomic_facts": 22,
+      "temporal_observations": 16,
+      "identity_resolution_candidates": 3
+    },
+    "brain_output": {
+      "provisional_canonical_entities": 28,
+      "graph_nodes": 45,
+      "graph_edges": 40,
+      "type_clusters": 5,
+      "source_local_lifecycles": 3,
+      "cross_source_event_correlation_candidates": 2,
+      "identity_merge_decisions_deferred": 3,
+      "review_items": 11
+    }
+  },
+  "source_index": [
+    {
+      "source_id": "src_postgres_netflix_fixture",
+      "system": "postgresql",
+      "source_type": "postgresql",
+      "synthetic_fixture": true
+    },
+    {
+      "source_id": "src_stripe_fixture",
+      "system": "Stripe",
+      "source_type": "saas_api",
+      "synthetic_fixture": true
+    },
+    {
+      "source_id": "src_hubspot_fixture",
+      "system": "HubSpot",
+      "source_type": "saas_api",
+      "synthetic_fixture": true
+    },
+    {
+      "source_id": "src_zendesk_fixture",
+      "system": "Zendesk",
+      "source_type": "saas_api",
+      "synthetic_fixture": true
+    }
+  ],
+  "canonical_entities": [
+    {
+      "canonical_entity_id": "CANON:User:101",
+      "entity_type": "User",
+      "member_entity_ids": [
+        "User:101"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_users_101"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:User:102",
+      "entity_type": "User",
+      "member_entity_ids": [
+        "User:102"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_users_102"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Profile:201",
+      "entity_type": "Profile",
+      "member_entity_ids": [
+        "Profile:201"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_profiles_201"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Profile:202",
+      "entity_type": "Profile",
+      "member_entity_ids": [
+        "Profile:202"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_profiles_202"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Device:301",
+      "entity_type": "Device",
+      "member_entity_ids": [
+        "Device:301"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_devices_301"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:ContentTitle:401",
+      "entity_type": "ContentTitle",
+      "member_entity_ids": [
+        "ContentTitle:401"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_titles_401"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Episode:601",
+      "entity_type": "Episode",
+      "member_entity_ids": [
+        "Episode:601"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_episodes_601"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Plan:2",
+      "entity_type": "Plan",
+      "member_entity_ids": [
+        "Plan:2"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_plans_2"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:PaymentMethod:701",
+      "entity_type": "PaymentMethod",
+      "member_entity_ids": [
+        "PaymentMethod:701"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_payment_methods_701"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Subscription:801",
+      "entity_type": "Subscription",
+      "member_entity_ids": [
+        "Subscription:801"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_subscriptions_801"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Subscription:802",
+      "entity_type": "Subscription",
+      "member_entity_ids": [
+        "Subscription:802"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_subscriptions_802"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Invoice:901",
+      "entity_type": "Invoice",
+      "member_entity_ids": [
+        "Invoice:901"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_invoices_901"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Payment:1001",
+      "entity_type": "Payment",
+      "member_entity_ids": [
+        "Payment:1001"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_payments_1001"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:Payment:1002",
+      "entity_type": "Payment",
+      "member_entity_ids": [
+        "Payment:1002"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_payments_1002"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:WatchSession:1101",
+      "entity_type": "WatchSession",
+      "member_entity_ids": [
+        "WatchSession:1101"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_watch_history_1101"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:WatchSession:1102",
+      "entity_type": "WatchSession",
+      "member_entity_ids": [
+        "WatchSession:1102"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_watch_history_1102"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:RatingRecord:1201",
+      "entity_type": "RatingRecord",
+      "member_entity_ids": [
+        "RatingRecord:1201"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_ratings_1201"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:BillingCustomer:cus_demo101",
+      "entity_type": "BillingCustomer",
+      "member_entity_ids": [
+        "BillingCustomer:cus_demo101"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_stripe_customer_cus_demo101"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:BillingSubscription:sub_demo801",
+      "entity_type": "BillingSubscription",
+      "member_entity_ids": [
+        "BillingSubscription:sub_demo801"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_stripe_subscription_sub_demo801"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:BillingInvoice:in_demo901",
+      "entity_type": "BillingInvoice",
+      "member_entity_ids": [
+        "BillingInvoice:in_demo901"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_stripe_invoice_in_demo901"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:PaymentAttempt:pi_demo901",
+      "entity_type": "PaymentAttempt",
+      "member_entity_ids": [
+        "PaymentAttempt:pi_demo901"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_stripe_pi_pi_demo901"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:CRMContact:7001",
+      "entity_type": "CRMContact",
+      "member_entity_ids": [
+        "CRMContact:7001"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_hubspot_contact_7001"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:CRMCompany:8001",
+      "entity_type": "CRMCompany",
+      "member_entity_ids": [
+        "CRMCompany:8001"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_hubspot_company_8001"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:CRMDeal:9001",
+      "entity_type": "CRMDeal",
+      "member_entity_ids": [
+        "CRMDeal:9001"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_hubspot_deal_9001"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:CRMSupportTicket:9101",
+      "entity_type": "CRMSupportTicket",
+      "member_entity_ids": [
+        "CRMSupportTicket:9101"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_hubspot_ticket_9101"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:SupportUser:101",
+      "entity_type": "SupportUser",
+      "member_entity_ids": [
+        "SupportUser:101"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_zendesk_user_101"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:SupportOrganization:501",
+      "entity_type": "SupportOrganization",
+      "member_entity_ids": [
+        "SupportOrganization:501"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_zendesk_org_501"
+      ],
+      "confidence": 0.99
+    },
+    {
+      "canonical_entity_id": "CANON:SupportTicket:3001",
+      "entity_type": "SupportTicket",
+      "member_entity_ids": [
+        "SupportTicket:3001"
+      ],
+      "identity_scope": "source_local",
+      "merge_status": "not_cross_source_merged",
+      "evidence_refs": [
+        "src_zendesk_ticket_3001"
+      ],
+      "confidence": 0.99
+    }
+  ],
+  "entity_type_clusters": [
+    {
+      "cluster_id": "TYPECLUSTER_IDENTITY_AND_PEOPLE",
+      "cluster_name": "Identity And People",
+      "cluster_kind": "semantic_entity_type_family",
+      "member_entity_types": [
+        "BillingCustomer",
+        "CRMContact",
+        "Device",
+        "Profile",
+        "SupportUser",
+        "User"
+      ],
+      "member_entity_ids": [
+        "User:101",
+        "User:102",
+        "Profile:201",
+        "Profile:202",
+        "Device:301",
+        "BillingCustomer:cus_demo101",
+        "CRMContact:7001",
+        "SupportUser:101"
+      ],
+      "status": "provisional_type_cluster",
+      "meaning": "Groups related types for navigation/analysis; does not imply same identity or merge entities."
+    },
+    {
+      "cluster_id": "TYPECLUSTER_CONTENT_AND_ENGAGEMENT",
+      "cluster_name": "Content And Engagement",
+      "cluster_kind": "semantic_entity_type_family",
+      "member_entity_types": [
+        "ContentTitle",
+        "Episode",
+        "RatingRecord",
+        "WatchSession"
+      ],
+      "member_entity_ids": [
+        "ContentTitle:401",
+        "Episode:601",
+        "WatchSession:1101",
+        "WatchSession:1102",
+        "RatingRecord:1201"
+      ],
+      "status": "provisional_type_cluster",
+      "meaning": "Groups related types for navigation/analysis; does not imply same identity or merge entities."
+    },
+    {
+      "cluster_id": "TYPECLUSTER_SUBSCRIPTION_AND_FINANCE",
+      "cluster_name": "Subscription And Finance",
+      "cluster_kind": "semantic_entity_type_family",
+      "member_entity_types": [
+        "BillingInvoice",
+        "BillingSubscription",
+        "Invoice",
+        "Payment",
+        "PaymentAttempt",
+        "PaymentMethod",
+        "Plan",
+        "Subscription"
+      ],
+      "member_entity_ids": [
+        "Plan:2",
+        "PaymentMethod:701",
+        "Subscription:801",
+        "Subscription:802",
+        "Invoice:901",
+        "Payment:1001",
+        "Payment:1002",
+        "BillingSubscription:sub_demo801",
+        "BillingInvoice:in_demo901",
+        "PaymentAttempt:pi_demo901"
+      ],
+      "status": "provisional_type_cluster",
+      "meaning": "Groups related types for navigation/analysis; does not imply same identity or merge entities."
+    },
+    {
+      "cluster_id": "TYPECLUSTER_CRM_SALES",
+      "cluster_name": "Crm Sales",
+      "cluster_kind": "semantic_entity_type_family",
+      "member_entity_types": [
+        "CRMCompany",
+        "CRMDeal",
+        "CRMSupportTicket"
+      ],
+      "member_entity_ids": [
+        "CRMCompany:8001",
+        "CRMDeal:9001",
+        "CRMSupportTicket:9101"
+      ],
+      "status": "provisional_type_cluster",
+      "meaning": "Groups related types for navigation/analysis; does not imply same identity or merge entities."
+    },
+    {
+      "cluster_id": "TYPECLUSTER_CUSTOMER_SUPPORT",
+      "cluster_name": "Customer Support",
+      "cluster_kind": "semantic_entity_type_family",
+      "member_entity_types": [
+        "CRMSupportTicket",
+        "SupportOrganization",
+        "SupportTicket"
+      ],
+      "member_entity_ids": [
+        "CRMSupportTicket:9101",
+        "SupportOrganization:501",
+        "SupportTicket:3001"
+      ],
+      "status": "provisional_type_cluster",
+      "meaning": "Groups related types for navigation/analysis; does not imply same identity or merge entities."
+    }
+  ],
+  "identity_resolution": {
+    "policy": "conservative_no_cross_source_merge_without_verified_mapping",
+    "decisions": [
+      {
+        "mapping_id": "IDMAP001",
+        "left_entity_id": "User:101",
+        "right_entity_id": "BillingCustomer:cus_demo101",
+        "decision": "defer_merge",
+        "status": "pending_verification",
+        "canonical_entity_id": null,
+        "matching_evidence": [
+          {
+            "type": "explicit_external_id",
+            "field": "stripe.customers.metadata.netflix_user_id",
+            "value": "101"
+          },
+          {
+            "type": "email_match",
+            "left_field": "public.users.email",
+            "right_field": "stripe.customers.email",
+            "value": "alex@example.test"
+          }
+        ],
+        "evidence_refs": [
+          "src_users_101",
+          "src_stripe_customer_cus_demo101"
+        ],
+        "reason": "Fixture values are synthetic; matching keys/emails demonstrate a candidate but do not justify merging production identities.",
+        "next_checks": [
+          "verify external ID mapping against source integration configuration",
+          "apply source authority and identity policy",
+          "check uniqueness and temporal consistency",
+          "record human/system decision and decision provenance"
+        ]
+      },
+      {
+        "mapping_id": "IDMAP002",
+        "left_entity_id": "User:101",
+        "right_entity_id": "CRMContact:7001",
+        "decision": "defer_merge",
+        "status": "pending_verification",
+        "canonical_entity_id": null,
+        "matching_evidence": [
+          {
+            "type": "explicit_external_id",
+            "field": "hubspot.contacts.properties.netflix_user_id",
+            "value": "101"
+          },
+          {
+            "type": "email_match",
+            "left_field": "public.users.email",
+            "right_field": "hubspot.contacts.properties.email",
+            "value": "alex@example.test"
+          }
+        ],
+        "evidence_refs": [
+          "src_users_101",
+          "src_hubspot_contact_7001"
+        ],
+        "reason": "Fixture values are synthetic; matching keys/emails demonstrate a candidate but do not justify merging production identities.",
+        "next_checks": [
+          "verify external ID mapping against source integration configuration",
+          "apply source authority and identity policy",
+          "check uniqueness and temporal consistency",
+          "record human/system decision and decision provenance"
+        ]
+      },
+      {
+        "mapping_id": "IDMAP003",
+        "left_entity_id": "User:101",
+        "right_entity_id": "SupportUser:101",
+        "decision": "defer_merge",
+        "status": "pending_verification",
+        "canonical_entity_id": null,
+        "matching_evidence": [
+          {
+            "type": "external_id_convention",
+            "field": "zendesk.users.external_id",
+            "value": "netflix-user-101"
+          },
+          {
+            "type": "email_match",
+            "left_field": "public.users.email",
+            "right_field": "zendesk.users.email",
+            "value": "alex@example.test"
+          }
+        ],
+        "evidence_refs": [
+          "src_users_101",
+          "src_zendesk_user_101"
+        ],
+        "reason": "Fixture values are synthetic; matching keys/emails demonstrate a candidate but do not justify merging production identities.",
+        "next_checks": [
+          "verify external ID mapping against source integration configuration",
+          "apply source authority and identity policy",
+          "check uniqueness and temporal consistency",
+          "record human/system decision and decision provenance"
+        ]
+      }
+    ]
+  },
+  "relationship_resolution": {
+    "resolved_source_relationship_count": 18,
+    "pending_identity_candidate_count": 3,
+    "note": "Explicit source relationships are preserved as source-local edges. Edges marked candidate remain untrusted for identity unification."
+  },
+  "event_processing": {
+    "source_local_lifecycles": [
+      {
+        "lifecycle_id": "LIFECYCLE:WatchSession:1101",
+        "subject_id": "WatchSession:1101",
+        "ordered_event_ids": [
+          "Event:WatchStarted:1101",
+          "Event:WatchCompleted:1101",
+          "Event:WatchEnded:1101"
+        ],
+        "timeline": [
+          {
+            "event_id": "Event:WatchStarted:1101",
+            "event_type": "WatchStarted",
+            "occurred_at": "2026-10-10T19:00:00Z",
+            "time_semantics": "source_recorded_event_time",
+            "source_record_refs": [
+              "src_watch_history_1101"
+            ],
+            "confidence": 0.99,
+            "quality_flags": []
+          },
+          {
+            "event_id": "Event:WatchCompleted:1101",
+            "event_type": "WatchCompleted",
+            "occurred_at": "2026-10-10T19:38:00Z",
+            "time_semantics": "completion_time_approximated_by_session_end",
+            "source_record_refs": [
+              "src_watch_history_1101"
+            ],
+            "confidence": 0.9,
+            "quality_flags": [
+              "completion_timestamp_not_stored_directly; ended_at_used_as_approximation"
+            ]
+          },
+          {
+            "event_id": "Event:WatchEnded:1101",
+            "event_type": "WatchEnded",
+            "occurred_at": "2026-10-10T19:38:00Z",
+            "time_semantics": "source_recorded_event_time",
+            "source_record_refs": [
+              "src_watch_history_1101"
+            ],
+            "confidence": 0.99,
+            "quality_flags": []
+          }
+        ],
+        "correlation_rule": "same subject_id + sortable source event time; semantic review required for approximated or date-only times",
+        "status": "source_local_lifecycle_reconstructed"
+      },
+      {
+        "lifecycle_id": "LIFECYCLE:Payment:1001",
+        "subject_id": "Payment:1001",
+        "ordered_event_ids": [
+          "Event:PaymentAttempted:1001",
+          "Event:PaymentSucceeded:1001"
+        ],
+        "timeline": [
+          {
+            "event_id": "Event:PaymentAttempted:1001",
+            "event_type": "PaymentAttempted",
+            "occurred_at": "2026-10-02T08:29:00Z",
+            "time_semantics": "source_recorded_event_time",
+            "source_record_refs": [
+              "src_payments_1001"
+            ],
+            "confidence": 0.99,
+            "quality_flags": []
+          },
+          {
+            "event_id": "Event:PaymentSucceeded:1001",
+            "event_type": "PaymentSucceeded",
+            "occurred_at": "2026-10-02T08:30:00Z",
+            "time_semantics": "source_recorded_event_time",
+            "source_record_refs": [
+              "src_payments_1001"
+            ],
+            "confidence": 0.99,
+            "quality_flags": []
+          }
+        ],
+        "correlation_rule": "same subject_id + sortable source event time; semantic review required for approximated or date-only times",
+        "status": "source_local_lifecycle_reconstructed"
+      },
+      {
+        "lifecycle_id": "LIFECYCLE:SupportTicket:3001",
+        "subject_id": "SupportTicket:3001",
+        "ordered_event_ids": [
+          "Event:SupportCommentCreated:3001-comment-1",
+          "Event:SupportCommentCreated:3001-comment-2",
+          "Event:SupportTicketStatusChanged:3001-audit-1"
+        ],
+        "timeline": [
+          {
+            "event_id": "Event:SupportCommentCreated:3001-comment-1",
+            "event_type": "SupportCommentCreated",
+            "occurred_at": "2026-10-03T14:02:00Z",
+            "time_semantics": "source_record_created_at",
+            "source_record_refs": [
+              "src_zendesk_comment_3001_1"
+            ],
+            "confidence": 0.99,
+            "quality_flags": [
+              "synthetic_fixture_not_live_verified"
+            ]
+          },
+          {
+            "event_id": "Event:SupportCommentCreated:3001-comment-2",
+            "event_type": "SupportCommentCreated",
+            "occurred_at": "2026-10-04T16:08:00Z",
+            "time_semantics": "source_record_created_at",
+            "source_record_refs": [
+              "src_zendesk_comment_3001_2"
+            ],
+            "confidence": 0.99,
+            "quality_flags": [
+              "synthetic_fixture_not_live_verified"
+            ]
+          },
+          {
+            "event_id": "Event:SupportTicketStatusChanged:3001-audit-1",
+            "event_type": "SupportTicketStatusChanged",
+            "occurred_at": "2026-10-04T16:10:00Z",
+            "time_semantics": "source_audit_event_timestamp",
+            "source_record_refs": [
+              "src_zendesk_audit_3001"
+            ],
+            "confidence": 0.99,
+            "quality_flags": [
+              "synthetic_fixture_not_live_verified"
+            ]
+          }
+        ],
+        "correlation_rule": "same subject_id + sortable source event time; semantic review required for approximated or date-only times",
+        "status": "source_local_lifecycle_reconstructed"
+      }
+    ],
+    "cross_source_event_correlation_candidates": [
+      {
+        "correlation_candidate_id": "EVENTCORR_PAYMENTSUCCEEDED",
+        "event_type": "PaymentSucceeded",
+        "event_ids": [
+          "Event:PaymentSucceeded:1001",
+          "Event:PaymentSucceeded:evt_demo_pi901"
+        ],
+        "status": "candidate_not_correlated",
+        "reason": "Same event type across sources is not enough to prove the events refer to the same business occurrence.",
+        "required_evidence": [
+          "resolved canonical subject/entity",
+          "provider event or object ID linkage",
+          "compatible event time semantics",
+          "deduplication/idempotency evidence"
+        ]
+      },
+      {
+        "correlation_candidate_id": "EVENTCORR_INVOICEPAID",
+        "event_type": "InvoicePaid",
+        "event_ids": [
+          "Event:InvoicePaid:901",
+          "Event:InvoicePaid:evt_demo_paid901"
+        ],
+        "status": "candidate_not_correlated",
+        "reason": "Same event type across sources is not enough to prove the events refer to the same business occurrence.",
+        "required_evidence": [
+          "resolved canonical subject/entity",
+          "provider event or object ID linkage",
+          "compatible event time semantics",
+          "deduplication/idempotency evidence"
+        ]
+      }
+    ],
+    "time_semantics_policy": "Never equate due dates, billing-period boundaries, date-only fields, approximate timestamps, and explicit event timestamps."
+  },
+  "conflict_and_review_queue": [
+    {
+      "review_id": "REVIEW_IDMAP001",
+      "review_type": "cross_source_identity",
+      "severity": "medium",
+      "status": "pending",
+      "related_ids": [
+        "User:101",
+        "BillingCustomer:cus_demo101"
+      ],
+      "evidence_refs": [
+        "src_users_101",
+        "src_stripe_customer_cus_demo101"
+      ],
+      "reason": "Fixture values are synthetic; matching keys/emails demonstrate a candidate but do not justify merging production identities.",
+      "recommended_action": "verify source mapping before canonical merge"
+    },
+    {
+      "review_id": "REVIEW_IDMAP002",
+      "review_type": "cross_source_identity",
+      "severity": "medium",
+      "status": "pending",
+      "related_ids": [
+        "User:101",
+        "CRMContact:7001"
+      ],
+      "evidence_refs": [
+        "src_users_101",
+        "src_hubspot_contact_7001"
+      ],
+      "reason": "Fixture values are synthetic; matching keys/emails demonstrate a candidate but do not justify merging production identities.",
+      "recommended_action": "verify source mapping before canonical merge"
+    },
+    {
+      "review_id": "REVIEW_IDMAP003",
+      "review_type": "cross_source_identity",
+      "severity": "medium",
+      "status": "pending",
+      "related_ids": [
+        "User:101",
+        "SupportUser:101"
+      ],
+      "evidence_refs": [
+        "src_users_101",
+        "src_zendesk_user_101"
+      ],
+      "reason": "Fixture values are synthetic; matching keys/emails demonstrate a candidate but do not justify merging production identities.",
+      "recommended_action": "verify source mapping before canonical merge"
+    },
+    {
+      "review_id": "REVIEW_TIME_Event_WatchCompleted_1101",
+      "review_type": "event_time_semantics",
+      "severity": "low",
+      "status": "quality_note",
+      "related_ids": [
+        "Event:WatchCompleted:1101"
+      ],
+      "evidence_refs": [
+        "src_watch_history_1101"
+      ],
+      "reason": "Event timestamp is approximate, date-only, semantically limited, or the fixture is not live-verified.",
+      "recommended_action": "preserve original time semantics; do not silently reinterpret as exact occurrence time"
+    },
+    {
+      "review_id": "REVIEW_TIME_Event_EpisodeAirDate_601",
+      "review_type": "event_time_semantics",
+      "severity": "low",
+      "status": "quality_note",
+      "related_ids": [
+        "Event:EpisodeAirDate:601"
+      ],
+      "evidence_refs": [
+        "src_episodes_601"
+      ],
+      "reason": "Event timestamp is approximate, date-only, semantically limited, or the fixture is not live-verified.",
+      "recommended_action": "preserve original time semantics; do not silently reinterpret as exact occurrence time"
+    },
+    {
+      "review_id": "REVIEW_TIME_Event_InvoicePaid_evt_demo_paid901",
+      "review_type": "event_time_semantics",
+      "severity": "low",
+      "status": "quality_note",
+      "related_ids": [
+        "Event:InvoicePaid:evt_demo_paid901"
+      ],
+      "evidence_refs": [
+        "src_stripe_event_evt_paid901"
+      ],
+      "reason": "Event timestamp is approximate, date-only, semantically limited, or the fixture is not live-verified.",
+      "recommended_action": "preserve original time semantics; do not silently reinterpret as exact occurrence time"
+    },
+    {
+      "review_id": "REVIEW_TIME_Event_PaymentSucceeded_evt_demo_pi901",
+      "review_type": "event_time_semantics",
+      "severity": "low",
+      "status": "quality_note",
+      "related_ids": [
+        "Event:PaymentSucceeded:evt_demo_pi901"
+      ],
+      "evidence_refs": [
+        "src_stripe_event_evt_pi901"
+      ],
+      "reason": "Event timestamp is approximate, date-only, semantically limited, or the fixture is not live-verified.",
+      "recommended_action": "preserve original time semantics; do not silently reinterpret as exact occurrence time"
+    },
+    {
+      "review_id": "REVIEW_TIME_Event_CRMCallLogged_9201",
+      "review_type": "event_time_semantics",
+      "severity": "low",
+      "status": "quality_note",
+      "related_ids": [
+        "Event:CRMCallLogged:9201"
+      ],
+      "evidence_refs": [
+        "src_hubspot_call_9201"
+      ],
+      "reason": "Event timestamp is approximate, date-only, semantically limited, or the fixture is not live-verified.",
+      "recommended_action": "preserve original time semantics; do not silently reinterpret as exact occurrence time"
+    },
+    {
+      "review_id": "REVIEW_TIME_Event_SupportCommentCreated_3001_comment_1",
+      "review_type": "event_time_semantics",
+      "severity": "low",
+      "status": "quality_note",
+      "related_ids": [
+        "Event:SupportCommentCreated:3001-comment-1"
+      ],
+      "evidence_refs": [
+        "src_zendesk_comment_3001_1"
+      ],
+      "reason": "Event timestamp is approximate, date-only, semantically limited, or the fixture is not live-verified.",
+      "recommended_action": "preserve original time semantics; do not silently reinterpret as exact occurrence time"
+    },
+    {
+      "review_id": "REVIEW_TIME_Event_SupportCommentCreated_3001_comment_2",
+      "review_type": "event_time_semantics",
+      "severity": "low",
+      "status": "quality_note",
+      "related_ids": [
+        "Event:SupportCommentCreated:3001-comment-2"
+      ],
+      "evidence_refs": [
+        "src_zendesk_comment_3001_2"
+      ],
+      "reason": "Event timestamp is approximate, date-only, semantically limited, or the fixture is not live-verified.",
+      "recommended_action": "preserve original time semantics; do not silently reinterpret as exact occurrence time"
+    },
+    {
+      "review_id": "REVIEW_TIME_Event_SupportTicketStatusChanged_3001_audit_1",
+      "review_type": "event_time_semantics",
+      "severity": "low",
+      "status": "quality_note",
+      "related_ids": [
+        "Event:SupportTicketStatusChanged:3001-audit-1"
+      ],
+      "evidence_refs": [
+        "src_zendesk_audit_3001"
+      ],
+      "reason": "Event timestamp is approximate, date-only, semantically limited, or the fixture is not live-verified.",
+      "recommended_action": "preserve original time semantics; do not silently reinterpret as exact occurrence time"
+    }
+  ],
+  "knowledge_graph_skeleton": {
+    "node_count": 45,
+    "edge_count": 40,
+    "nodes": [
+      {
+        "node_id": "User:101",
+        "node_kind": "entity",
+        "entity_type": "User",
+        "display_label": "User 101",
+        "source_entity_ids": [
+          "User:101"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "status": "active",
+          "country_code": "US",
+          "language_code": "en",
+          "email_verified": true,
+          "created_at": "2026-08-01T09:00:00Z",
+          "last_login_at": "2026-10-10T19:15:00Z"
+        },
+        "source_record_refs": [
+          "src_users_101"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "User:102",
+        "node_kind": "entity",
+        "entity_type": "User",
+        "display_label": "User 102",
+        "source_entity_ids": [
+          "User:102"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "status": "active",
+          "country_code": "GB",
+          "language_code": "en",
+          "email_verified": true
+        },
+        "source_record_refs": [
+          "src_users_102"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Profile:201",
+        "node_kind": "entity",
+        "entity_type": "Profile",
+        "display_label": "Profile 201",
+        "source_entity_ids": [
+          "Profile:201"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "display_name": "Alex",
+          "is_kids_profile": false
+        },
+        "source_record_refs": [
+          "src_profiles_201"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Profile:202",
+        "node_kind": "entity",
+        "entity_type": "Profile",
+        "display_label": "Profile 202",
+        "source_entity_ids": [
+          "Profile:202"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "display_name": "Sam Kids",
+          "is_kids_profile": true
+        },
+        "source_record_refs": [
+          "src_profiles_202"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Device:301",
+        "node_kind": "entity",
+        "entity_type": "Device",
+        "display_label": "Device 301",
+        "source_entity_ids": [
+          "Device:301"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "device_type": "smart_tv",
+          "os_name": "ExampleOS",
+          "is_trusted": true,
+          "last_seen_at": "2026-10-10T19:30:00Z"
+        },
+        "source_record_refs": [
+          "src_devices_301"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "ContentTitle:401",
+        "node_kind": "entity",
+        "entity_type": "ContentTitle",
+        "display_label": "ContentTitle 401",
+        "source_entity_ids": [
+          "ContentTitle:401"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "name": "The Example Files",
+          "title_type": "series",
+          "genre": [
+            "Drama",
+            "Mystery"
+          ],
+          "is_active": true,
+          "available_from": "2026-01-01T00:00:00Z"
+        },
+        "source_record_refs": [
+          "src_titles_401"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Episode:601",
+        "node_kind": "entity",
+        "entity_type": "Episode",
+        "display_label": "Episode 601",
+        "source_entity_ids": [
+          "Episode:601"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "title_id": 401,
+          "season_id": 501,
+          "episode_number": 1,
+          "name": "The First Clue",
+          "air_date": "2026-01-02"
+        },
+        "source_record_refs": [
+          "src_episodes_601"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Plan:2",
+        "node_kind": "entity",
+        "entity_type": "Plan",
+        "display_label": "Plan 2",
+        "source_entity_ids": [
+          "Plan:2"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "plan_code": "STANDARD_M",
+          "name": "Standard Monthly",
+          "billing_interval": "monthly",
+          "price_amount": 12.99,
+          "currency_code": "USD",
+          "video_quality": "HD"
+        },
+        "source_record_refs": [
+          "src_plans_2"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "PaymentMethod:701",
+        "node_kind": "entity",
+        "entity_type": "PaymentMethod",
+        "display_label": "PaymentMethod 701",
+        "source_entity_ids": [
+          "PaymentMethod:701"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "provider": "stripe",
+          "method_type": "card",
+          "card_brand": "Visa",
+          "card_last4": "4242",
+          "is_default": true,
+          "is_active": true
+        },
+        "source_record_refs": [
+          "src_payment_methods_701"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Subscription:801",
+        "node_kind": "entity",
+        "entity_type": "Subscription",
+        "display_label": "Subscription 801",
+        "source_entity_ids": [
+          "Subscription:801"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "status": "active",
+          "started_at": "2026-08-01T09:15:00Z",
+          "current_period_start": "2026-10-01T00:00:00Z",
+          "current_period_end": "2026-11-01T00:00:00Z",
+          "auto_renew": true
+        },
+        "source_record_refs": [
+          "src_subscriptions_801"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Subscription:802",
+        "node_kind": "entity",
+        "entity_type": "Subscription",
+        "display_label": "Subscription 802",
+        "source_entity_ids": [
+          "Subscription:802"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "status": "canceled",
+          "started_at": "2026-07-15T12:00:00Z",
+          "canceled_at": "2026-10-10T15:00:00Z",
+          "cancel_at_period_end": true,
+          "auto_renew": false
+        },
+        "source_record_refs": [
+          "src_subscriptions_802"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Invoice:901",
+        "node_kind": "entity",
+        "entity_type": "Invoice",
+        "display_label": "Invoice 901",
+        "source_entity_ids": [
+          "Invoice:901"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "status": "paid",
+          "total_amount": 14.03,
+          "currency_code": "USD",
+          "due_at": "2026-10-05T00:00:00Z",
+          "paid_at": "2026-10-02T08:30:00Z"
+        },
+        "source_record_refs": [
+          "src_invoices_901"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Payment:1001",
+        "node_kind": "entity",
+        "entity_type": "Payment",
+        "display_label": "Payment 1001",
+        "source_entity_ids": [
+          "Payment:1001"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "status": "succeeded",
+          "amount": 14.03,
+          "currency_code": "USD",
+          "provider": "stripe",
+          "attempted_at": "2026-10-02T08:29:00Z",
+          "completed_at": "2026-10-02T08:30:00Z"
+        },
+        "source_record_refs": [
+          "src_payments_1001"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Payment:1002",
+        "node_kind": "entity",
+        "entity_type": "Payment",
+        "display_label": "Payment 1002",
+        "source_entity_ids": [
+          "Payment:1002"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "status": "failed",
+          "amount": 14.03,
+          "currency_code": "USD",
+          "provider": "stripe",
+          "failure_code": "card_declined",
+          "attempted_at": "2026-10-02T08:20:00Z",
+          "completed_at": null
+        },
+        "source_record_refs": [
+          "src_payments_1002"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "WatchSession:1101",
+        "node_kind": "entity",
+        "entity_type": "WatchSession",
+        "display_label": "WatchSession 1101",
+        "source_entity_ids": [
+          "WatchSession:1101"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "watched_seconds": 2280,
+          "content_duration_seconds": 2400,
+          "completion_pct": 95.0,
+          "is_completed": true,
+          "started_at": "2026-10-10T19:00:00Z",
+          "ended_at": "2026-10-10T19:38:00Z"
+        },
+        "source_record_refs": [
+          "src_watch_history_1101"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "WatchSession:1102",
+        "node_kind": "entity",
+        "entity_type": "WatchSession",
+        "display_label": "WatchSession 1102",
+        "source_entity_ids": [
+          "WatchSession:1102"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "watched_seconds": 300,
+          "content_duration_seconds": 2400,
+          "completion_pct": 12.5,
+          "is_completed": false,
+          "started_at": "2026-10-11T20:00:00Z",
+          "ended_at": null
+        },
+        "source_record_refs": [
+          "src_watch_history_1102"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "RatingRecord:1201",
+        "node_kind": "entity",
+        "entity_type": "RatingRecord",
+        "display_label": "RatingRecord 1201",
+        "source_entity_ids": [
+          "RatingRecord:1201"
+        ],
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "attributes": {
+          "rating_value": 5,
+          "created_at": "2026-10-10T19:45:00Z"
+        },
+        "source_record_refs": [
+          "src_ratings_1201"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "BillingCustomer:cus_demo101",
+        "node_kind": "entity",
+        "entity_type": "BillingCustomer",
+        "display_label": "BillingCustomer cus_demo101",
+        "source_entity_ids": [
+          "BillingCustomer:cus_demo101"
+        ],
+        "source_ids": [
+          "src_stripe_fixture"
+        ],
+        "attributes": {
+          "email": "alex@example.test",
+          "name": "Alex Example",
+          "delinquent": false
+        },
+        "source_record_refs": [
+          "src_stripe_customer_cus_demo101"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "BillingSubscription:sub_demo801",
+        "node_kind": "entity",
+        "entity_type": "BillingSubscription",
+        "display_label": "BillingSubscription sub_demo801",
+        "source_entity_ids": [
+          "BillingSubscription:sub_demo801"
+        ],
+        "source_ids": [
+          "src_stripe_fixture"
+        ],
+        "attributes": {
+          "customer_id": "cus_demo101",
+          "status": "active",
+          "cancel_at_period_end": false
+        },
+        "source_record_refs": [
+          "src_stripe_subscription_sub_demo801"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "BillingInvoice:in_demo901",
+        "node_kind": "entity",
+        "entity_type": "BillingInvoice",
+        "display_label": "BillingInvoice in_demo901",
+        "source_entity_ids": [
+          "BillingInvoice:in_demo901"
+        ],
+        "source_ids": [
+          "src_stripe_fixture"
+        ],
+        "attributes": {
+          "customer_id": "cus_demo101",
+          "subscription_id": "sub_demo801",
+          "status": "paid",
+          "currency": "usd",
+          "amount_due": 1599,
+          "amount_paid": 1599
+        },
+        "source_record_refs": [
+          "src_stripe_invoice_in_demo901"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "PaymentAttempt:pi_demo901",
+        "node_kind": "entity",
+        "entity_type": "PaymentAttempt",
+        "display_label": "PaymentAttempt pi_demo901",
+        "source_entity_ids": [
+          "PaymentAttempt:pi_demo901"
+        ],
+        "source_ids": [
+          "src_stripe_fixture"
+        ],
+        "attributes": {
+          "customer_id": "cus_demo101",
+          "invoice_id": "in_demo901",
+          "status": "succeeded",
+          "amount": 1599,
+          "currency": "usd"
+        },
+        "source_record_refs": [
+          "src_stripe_pi_pi_demo901"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "CRMContact:7001",
+        "node_kind": "entity",
+        "entity_type": "CRMContact",
+        "display_label": "CRMContact 7001",
+        "source_entity_ids": [
+          "CRMContact:7001"
+        ],
+        "source_ids": [
+          "src_hubspot_fixture"
+        ],
+        "attributes": {
+          "email": "alex@example.test",
+          "firstname": "Alex",
+          "lastname": "Example",
+          "lifecyclestage": "customer",
+          "netflix_user_id": "101"
+        },
+        "source_record_refs": [
+          "src_hubspot_contact_7001"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "CRMCompany:8001",
+        "node_kind": "entity",
+        "entity_type": "CRMCompany",
+        "display_label": "CRMCompany 8001",
+        "source_entity_ids": [
+          "CRMCompany:8001"
+        ],
+        "source_ids": [
+          "src_hubspot_fixture"
+        ],
+        "attributes": {
+          "name": "Northstar Media",
+          "domain": "northstar.example.test",
+          "industry": "media"
+        },
+        "source_record_refs": [
+          "src_hubspot_company_8001"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "CRMDeal:9001",
+        "node_kind": "entity",
+        "entity_type": "CRMDeal",
+        "display_label": "CRMDeal 9001",
+        "source_entity_ids": [
+          "CRMDeal:9001"
+        ],
+        "source_ids": [
+          "src_hubspot_fixture"
+        ],
+        "attributes": {
+          "dealname": "Enterprise Streaming Plan",
+          "dealstage": "closedwon",
+          "amount": "24000",
+          "pipeline": "default"
+        },
+        "source_record_refs": [
+          "src_hubspot_deal_9001"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "CRMSupportTicket:9101",
+        "node_kind": "entity",
+        "entity_type": "CRMSupportTicket",
+        "display_label": "CRMSupportTicket 9101",
+        "source_entity_ids": [
+          "CRMSupportTicket:9101"
+        ],
+        "source_ids": [
+          "src_hubspot_fixture"
+        ],
+        "attributes": {
+          "subject": "Billing question for subscription",
+          "priority": "HIGH",
+          "stage": "2"
+        },
+        "source_record_refs": [
+          "src_hubspot_ticket_9101"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "SupportUser:101",
+        "node_kind": "entity",
+        "entity_type": "SupportUser",
+        "display_label": "SupportUser 101",
+        "source_entity_ids": [
+          "SupportUser:101"
+        ],
+        "source_ids": [
+          "src_zendesk_fixture"
+        ],
+        "attributes": {
+          "name": "Alex Example",
+          "email": "alex@example.test",
+          "role": "end-user",
+          "external_id": "netflix-user-101"
+        },
+        "source_record_refs": [
+          "src_zendesk_user_101"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "SupportOrganization:501",
+        "node_kind": "entity",
+        "entity_type": "SupportOrganization",
+        "display_label": "SupportOrganization 501",
+        "source_entity_ids": [
+          "SupportOrganization:501"
+        ],
+        "source_ids": [
+          "src_zendesk_fixture"
+        ],
+        "attributes": {
+          "name": "Northstar Media",
+          "domain_names": [
+            "northstar.example.test"
+          ]
+        },
+        "source_record_refs": [
+          "src_zendesk_org_501"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "SupportTicket:3001",
+        "node_kind": "entity",
+        "entity_type": "SupportTicket",
+        "display_label": "SupportTicket 3001",
+        "source_entity_ids": [
+          "SupportTicket:3001"
+        ],
+        "source_ids": [
+          "src_zendesk_fixture"
+        ],
+        "attributes": {
+          "subject": "Cannot access premium episodes",
+          "status": "solved",
+          "priority": "high"
+        },
+        "source_record_refs": [
+          "src_zendesk_ticket_3001"
+        ],
+        "identity_status": "source_local_identity_preserved",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:WatchStarted:1101",
+        "node_kind": "event",
+        "event_type": "WatchStarted",
+        "display_label": "WatchStarted @ 2026-10-10T19:00:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-10-10T19:00:00Z",
+        "time_semantics": "source_recorded_event_time",
+        "subject_id": "WatchSession:1101",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_watch_history_1101"
+        ],
+        "supporting_fields": [
+          "public.watch_history.started_at"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:WatchEnded:1101",
+        "node_kind": "event",
+        "event_type": "WatchEnded",
+        "display_label": "WatchEnded @ 2026-10-10T19:38:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-10-10T19:38:00Z",
+        "time_semantics": "source_recorded_event_time",
+        "subject_id": "WatchSession:1101",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_watch_history_1101"
+        ],
+        "supporting_fields": [
+          "public.watch_history.ended_at"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:WatchCompleted:1101",
+        "node_kind": "event",
+        "event_type": "WatchCompleted",
+        "display_label": "WatchCompleted @ 2026-10-10T19:38:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-10-10T19:38:00Z",
+        "time_semantics": "completion_time_approximated_by_session_end",
+        "subject_id": "WatchSession:1101",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_watch_history_1101"
+        ],
+        "supporting_fields": [
+          "public.watch_history.is_completed",
+          "public.watch_history.completion_pct",
+          "public.watch_history.ended_at"
+        ],
+        "evidence_class": "derived",
+        "confidence": 0.9,
+        "quality_flags": [
+          "completion_timestamp_not_stored_directly; ended_at_used_as_approximation"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:PaymentAttempted:1001",
+        "node_kind": "event",
+        "event_type": "PaymentAttempted",
+        "display_label": "PaymentAttempted @ 2026-10-02T08:29:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-10-02T08:29:00Z",
+        "time_semantics": "source_recorded_event_time",
+        "subject_id": "Payment:1001",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_payments_1001"
+        ],
+        "supporting_fields": [
+          "public.payments.attempted_at"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:PaymentSucceeded:1001",
+        "node_kind": "event",
+        "event_type": "PaymentSucceeded",
+        "display_label": "PaymentSucceeded @ 2026-10-02T08:30:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-10-02T08:30:00Z",
+        "time_semantics": "source_recorded_event_time",
+        "subject_id": "Payment:1001",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_payments_1001"
+        ],
+        "supporting_fields": [
+          "public.payments.status",
+          "public.payments.completed_at"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:PaymentFailed:1002",
+        "node_kind": "event",
+        "event_type": "PaymentFailed",
+        "display_label": "PaymentFailed @ 2026-10-02T08:20:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-10-02T08:20:00Z",
+        "time_semantics": "attempt_time_for_failed_attempt",
+        "subject_id": "Payment:1002",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_payments_1002"
+        ],
+        "supporting_fields": [
+          "public.payments.status",
+          "public.payments.failure_code",
+          "public.payments.attempted_at"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:InvoicePaid:901",
+        "node_kind": "event",
+        "event_type": "InvoicePaid",
+        "display_label": "InvoicePaid @ 2026-10-02T08:30:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-10-02T08:30:00Z",
+        "time_semantics": "source_recorded_event_time",
+        "subject_id": "Invoice:901",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_invoices_901"
+        ],
+        "supporting_fields": [
+          "public.invoices.status",
+          "public.invoices.paid_at"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:SubscriptionStarted:801",
+        "node_kind": "event",
+        "event_type": "SubscriptionStarted",
+        "display_label": "SubscriptionStarted @ 2026-08-01T09:15:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-08-01T09:15:00Z",
+        "time_semantics": "source_recorded_event_time",
+        "subject_id": "Subscription:801",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_subscriptions_801"
+        ],
+        "supporting_fields": [
+          "public.subscriptions.started_at"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:SubscriptionCanceled:802",
+        "node_kind": "event",
+        "event_type": "SubscriptionCanceled",
+        "display_label": "SubscriptionCanceled @ 2026-10-10T15:00:00Z",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-10-10T15:00:00Z",
+        "time_semantics": "source_recorded_event_time",
+        "subject_id": "Subscription:802",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_subscriptions_802"
+        ],
+        "supporting_fields": [
+          "public.subscriptions.status",
+          "public.subscriptions.canceled_at"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.99,
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:EpisodeAirDate:601",
+        "node_kind": "event",
+        "event_type": "EpisodeAiredOnDate",
+        "display_label": "EpisodeAiredOnDate @ 2026-01-02",
+        "source_ids": [
+          "src_postgres_netflix_fixture"
+        ],
+        "occurred_at": "2026-01-02",
+        "time_semantics": "date_field_semantics_not_verified_broadcast",
+        "subject_id": "Episode:601",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_episodes_601"
+        ],
+        "supporting_fields": [
+          "public.episodes.air_date"
+        ],
+        "evidence_class": "observed",
+        "confidence": 0.8,
+        "quality_flags": [
+          "air_date_is_not_independent_proof_of_actual_broadcast"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:InvoicePaid:evt_demo_paid901",
+        "node_kind": "event",
+        "event_type": "InvoicePaid",
+        "display_label": "InvoicePaid @ 2026-10-01T00:50:00Z",
+        "source_ids": [
+          "src_stripe_fixture"
+        ],
+        "occurred_at": "2026-10-01T00:50:00Z",
+        "time_semantics": "source_event_created_timestamp",
+        "subject_id": "BillingInvoice:in_demo901",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_stripe_event_evt_paid901"
+        ],
+        "supporting_fields": [
+          "stripe.events.type",
+          "stripe.events.created",
+          "stripe.events.data.object.id"
+        ],
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:PaymentSucceeded:evt_demo_pi901",
+        "node_kind": "event",
+        "event_type": "PaymentSucceeded",
+        "display_label": "PaymentSucceeded @ 2026-10-01T00:49:10Z",
+        "source_ids": [
+          "src_stripe_fixture"
+        ],
+        "occurred_at": "2026-10-01T00:49:10Z",
+        "time_semantics": "source_event_created_timestamp",
+        "subject_id": "PaymentAttempt:pi_demo901",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_stripe_event_evt_pi901"
+        ],
+        "supporting_fields": [
+          "stripe.events.type",
+          "stripe.events.created",
+          "stripe.events.data.object.id"
+        ],
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:CRMCallLogged:9201",
+        "node_kind": "event",
+        "event_type": "CRMCallLogged",
+        "display_label": "CRMCallLogged @ 2026-10-04T15:30:00Z",
+        "source_ids": [
+          "src_hubspot_fixture"
+        ],
+        "occurred_at": "2026-10-04T15:30:00Z",
+        "time_semantics": "source_activity_timestamp",
+        "subject_id": "CRMContact:7001",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_hubspot_call_9201"
+        ],
+        "supporting_fields": [
+          "hubspot.calls.properties.hs_timestamp",
+          "hubspot.calls.properties.hs_call_title"
+        ],
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.98,
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:SupportCommentCreated:3001-comment-1",
+        "node_kind": "event",
+        "event_type": "SupportCommentCreated",
+        "display_label": "SupportCommentCreated @ 2026-10-03T14:02:00Z",
+        "source_ids": [
+          "src_zendesk_fixture"
+        ],
+        "occurred_at": "2026-10-03T14:02:00Z",
+        "time_semantics": "source_record_created_at",
+        "subject_id": "SupportTicket:3001",
+        "actor_id": "SupportUser:101",
+        "source_record_refs": [
+          "src_zendesk_comment_3001_1"
+        ],
+        "supporting_fields": [
+          "zendesk.ticket_comments.created_at",
+          "zendesk.ticket_comments.author_id"
+        ],
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:SupportCommentCreated:3001-comment-2",
+        "node_kind": "event",
+        "event_type": "SupportCommentCreated",
+        "display_label": "SupportCommentCreated @ 2026-10-04T16:08:00Z",
+        "source_ids": [
+          "src_zendesk_fixture"
+        ],
+        "occurred_at": "2026-10-04T16:08:00Z",
+        "time_semantics": "source_record_created_at",
+        "subject_id": "SupportTicket:3001",
+        "actor_id": "SupportAgent:42",
+        "source_record_refs": [
+          "src_zendesk_comment_3001_2"
+        ],
+        "supporting_fields": [
+          "zendesk.ticket_comments.created_at",
+          "zendesk.ticket_comments.author_id"
+        ],
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "Event:SupportTicketStatusChanged:3001-audit-1",
+        "node_kind": "event",
+        "event_type": "SupportTicketStatusChanged",
+        "display_label": "SupportTicketStatusChanged @ 2026-10-04T16:10:00Z",
+        "source_ids": [
+          "src_zendesk_fixture"
+        ],
+        "occurred_at": "2026-10-04T16:10:00Z",
+        "time_semantics": "source_audit_event_timestamp",
+        "subject_id": "SupportTicket:3001",
+        "actor_id": null,
+        "source_record_refs": [
+          "src_zendesk_audit_3001"
+        ],
+        "supporting_fields": [
+          "zendesk.ticket_audits.events[0].field_name",
+          "zendesk.ticket_audits.events[0].previous_value",
+          "zendesk.ticket_audits.events[0].value",
+          "zendesk.ticket_audits.created_at"
+        ],
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "node_id": "SupportAgent:42",
+        "node_kind": "unresolved_reference",
+        "entity_type": "SupportAgent",
+        "display_label": "SupportAgent:42",
+        "source_ids": [
+          "src_zendesk_fixture"
+        ],
+        "source_record_refs": [
+          "src_zendesk_comment_3001_2"
+        ],
+        "identity_status": "referenced_but_not_emitted_as_layer1_entity_instance",
+        "evidence_class": "source_reference_only",
+        "confidence": null,
+        "synthetic_fixture": true,
+        "quality_flags": [
+          "placeholder_graph_node_added_for_edge_integrity",
+          "not_a_resolved_entity_instance"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "REL_PROFILE_201_USER_101",
+        "from_node": "Profile:201",
+        "to_node": "User:101",
+        "edge_type": "belongs_to",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_profiles_201"
+        ],
+        "source_field": "public.profiles.user_id",
+        "source_value": 101,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_DEVICE_301_PROFILE_201",
+        "from_node": "Device:301",
+        "to_node": "Profile:201",
+        "edge_type": "used_by_profile",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_devices_301"
+        ],
+        "source_field": "public.devices.profile_id",
+        "source_value": 201,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_SUB_801_USER_101",
+        "from_node": "Subscription:801",
+        "to_node": "User:101",
+        "edge_type": "belongs_to_user",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_subscriptions_801"
+        ],
+        "source_field": "public.subscriptions.user_id",
+        "source_value": 101,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_SUB_801_PLAN_2",
+        "from_node": "Subscription:801",
+        "to_node": "Plan:2",
+        "edge_type": "uses_plan",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_subscriptions_801"
+        ],
+        "source_field": "public.subscriptions.plan_id",
+        "source_value": 2,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_INVOICE_901_SUB_801",
+        "from_node": "Invoice:901",
+        "to_node": "Subscription:801",
+        "edge_type": "for_subscription",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_invoices_901"
+        ],
+        "source_field": "public.invoices.subscription_id",
+        "source_value": 801,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_PAYMENT_1001_INVOICE_901",
+        "from_node": "Payment:1001",
+        "to_node": "Invoice:901",
+        "edge_type": "for_invoice",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_payments_1001"
+        ],
+        "source_field": "public.payments.invoice_id",
+        "source_value": 901,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_WATCH_1101_PROFILE_201",
+        "from_node": "WatchSession:1101",
+        "to_node": "Profile:201",
+        "edge_type": "watched_by_profile",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_watch_history_1101"
+        ],
+        "source_field": "public.watch_history.profile_id",
+        "source_value": 201,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_WATCH_1101_TITLE_401",
+        "from_node": "WatchSession:1101",
+        "to_node": "ContentTitle:401",
+        "edge_type": "for_title",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_watch_history_1101"
+        ],
+        "source_field": "public.watch_history.title_id",
+        "source_value": 401,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_WATCH_1101_EPISODE_601",
+        "from_node": "WatchSession:1101",
+        "to_node": "Episode:601",
+        "edge_type": "for_episode",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_watch_history_1101"
+        ],
+        "source_field": "public.watch_history.episode_id",
+        "source_value": 601,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_RATING_1201_TITLE_401",
+        "from_node": "RatingRecord:1201",
+        "to_node": "ContentTitle:401",
+        "edge_type": "rates_title",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_local_relationship",
+        "evidence_refs": [
+          "src_ratings_1201"
+        ],
+        "source_field": "public.ratings.title_id",
+        "source_value": 401,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "synthetic_fixture_consistent_not_live_verified",
+        "quality_flags": [],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_STRIPE_SUB_CUS",
+        "from_node": "BillingSubscription:sub_demo801",
+        "to_node": "BillingCustomer:cus_demo101",
+        "edge_type": "billed_to",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_explicit_reference",
+        "evidence_refs": [
+          "src_stripe_subscription_sub_demo801"
+        ],
+        "source_field": "stripe.subscriptions.customer",
+        "source_value": "cus_demo101",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "explicit_source_reference",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_STRIPE_INV_SUB",
+        "from_node": "BillingInvoice:in_demo901",
+        "to_node": "BillingSubscription:sub_demo801",
+        "edge_type": "for_subscription",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_explicit_reference",
+        "evidence_refs": [
+          "src_stripe_invoice_in_demo901"
+        ],
+        "source_field": "stripe.invoices.subscription",
+        "source_value": "sub_demo801",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "explicit_source_reference",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_STRIPE_PI_INV",
+        "from_node": "PaymentAttempt:pi_demo901",
+        "to_node": "BillingInvoice:in_demo901",
+        "edge_type": "pays_invoice",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_explicit_reference",
+        "evidence_refs": [
+          "src_stripe_pi_pi_demo901"
+        ],
+        "source_field": "stripe.payment_intents.invoice",
+        "source_value": "in_demo901",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "explicit_source_reference",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_HS_DEAL_CONTACT",
+        "from_node": "CRMDeal:9001",
+        "to_node": "CRMContact:7001",
+        "edge_type": "associated_with_contact",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_explicit_reference",
+        "evidence_refs": [
+          "src_hubspot_deal_9001"
+        ],
+        "source_field": "hubspot.deals.associations.contacts",
+        "source_value": "7001",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "explicit_source_association",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_HS_DEAL_COMPANY",
+        "from_node": "CRMDeal:9001",
+        "to_node": "CRMCompany:8001",
+        "edge_type": "associated_with_company",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_explicit_reference",
+        "evidence_refs": [
+          "src_hubspot_deal_9001"
+        ],
+        "source_field": "hubspot.deals.associations.companies",
+        "source_value": "8001",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "explicit_source_association",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_ZD_TICKET_REQUESTER",
+        "from_node": "SupportTicket:3001",
+        "to_node": "SupportUser:101",
+        "edge_type": "requested_by",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_explicit_reference",
+        "evidence_refs": [
+          "src_zendesk_ticket_3001"
+        ],
+        "source_field": "zendesk.tickets.requester_id",
+        "source_value": 101,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "explicit_source_reference",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_ZD_TICKET_ORG",
+        "from_node": "SupportTicket:3001",
+        "to_node": "SupportOrganization:501",
+        "edge_type": "belongs_to_organization",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_explicit_reference",
+        "evidence_refs": [
+          "src_zendesk_ticket_3001"
+        ],
+        "source_field": "zendesk.tickets.organization_id",
+        "source_value": 501,
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "explicit_source_reference",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_USER_STRIPE_CANDIDATE",
+        "from_node": "User:101",
+        "to_node": "BillingCustomer:cus_demo101",
+        "edge_type": "possible_same_customer_as",
+        "edge_class": "identity_candidate",
+        "resolution_status": "pending_identity_resolution",
+        "evidence_refs": [
+          "src_stripe_customer_cus_demo101"
+        ],
+        "source_field": "stripe.customers.metadata.netflix_user_id",
+        "source_value": "101",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.9,
+        "validation_status": "explicit_external_id_candidate_requires_identity_resolution",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_USER_HS_CANDIDATE",
+        "from_node": "User:101",
+        "to_node": "CRMContact:7001",
+        "edge_type": "possible_same_person_as",
+        "edge_class": "identity_candidate",
+        "resolution_status": "pending_identity_resolution",
+        "evidence_refs": [
+          "src_hubspot_contact_7001"
+        ],
+        "source_field": "hubspot.contacts.properties.netflix_user_id",
+        "source_value": "101",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.9,
+        "validation_status": "explicit_external_id_candidate_requires_identity_resolution",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_USER_ZD_CANDIDATE",
+        "from_node": "User:101",
+        "to_node": "SupportUser:101",
+        "edge_type": "possible_same_person_as",
+        "edge_class": "identity_candidate",
+        "resolution_status": "pending_identity_resolution",
+        "evidence_refs": [
+          "src_zendesk_user_101"
+        ],
+        "source_field": "zendesk.users.external_id",
+        "source_value": "netflix-user-101",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.9,
+        "validation_status": "external_id_convention_candidate_requires_identity_resolution",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "REL_HS_TICKET_CONTACT",
+        "from_node": "CRMSupportTicket:9101",
+        "to_node": "CRMContact:7001",
+        "edge_type": "associated_with_contact",
+        "edge_class": "source_relationship",
+        "resolution_status": "source_explicit_reference",
+        "evidence_refs": [
+          "src_hubspot_ticket_9101"
+        ],
+        "source_field": "hubspot.tickets.associations.contacts",
+        "source_value": "7001",
+        "evidence_class": "observed_in_synthetic_fixture",
+        "confidence": 0.99,
+        "validation_status": "explicit_source_association",
+        "quality_flags": [
+          "synthetic_fixture_not_live_verified"
+        ],
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_WatchStarted_1101",
+        "from_node": "Event:WatchStarted:1101",
+        "to_node": "WatchSession:1101",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_watch_history_1101"
+        ],
+        "supporting_fields": [
+          "public.watch_history.started_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_WatchEnded_1101",
+        "from_node": "Event:WatchEnded:1101",
+        "to_node": "WatchSession:1101",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_watch_history_1101"
+        ],
+        "supporting_fields": [
+          "public.watch_history.ended_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_WatchCompleted_1101",
+        "from_node": "Event:WatchCompleted:1101",
+        "to_node": "WatchSession:1101",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_watch_history_1101"
+        ],
+        "supporting_fields": [
+          "public.watch_history.is_completed",
+          "public.watch_history.completion_pct",
+          "public.watch_history.ended_at"
+        ],
+        "confidence": 0.9,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_PaymentAttempted_1001",
+        "from_node": "Event:PaymentAttempted:1001",
+        "to_node": "Payment:1001",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_payments_1001"
+        ],
+        "supporting_fields": [
+          "public.payments.attempted_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_PaymentSucceeded_1001",
+        "from_node": "Event:PaymentSucceeded:1001",
+        "to_node": "Payment:1001",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_payments_1001"
+        ],
+        "supporting_fields": [
+          "public.payments.status",
+          "public.payments.completed_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_PaymentFailed_1002",
+        "from_node": "Event:PaymentFailed:1002",
+        "to_node": "Payment:1002",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_payments_1002"
+        ],
+        "supporting_fields": [
+          "public.payments.status",
+          "public.payments.failure_code",
+          "public.payments.attempted_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_InvoicePaid_901",
+        "from_node": "Event:InvoicePaid:901",
+        "to_node": "Invoice:901",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_invoices_901"
+        ],
+        "supporting_fields": [
+          "public.invoices.status",
+          "public.invoices.paid_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_SubscriptionStarted_801",
+        "from_node": "Event:SubscriptionStarted:801",
+        "to_node": "Subscription:801",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_subscriptions_801"
+        ],
+        "supporting_fields": [
+          "public.subscriptions.started_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_SubscriptionCanceled_802",
+        "from_node": "Event:SubscriptionCanceled:802",
+        "to_node": "Subscription:802",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_subscriptions_802"
+        ],
+        "supporting_fields": [
+          "public.subscriptions.status",
+          "public.subscriptions.canceled_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_EpisodeAirDate_601",
+        "from_node": "Event:EpisodeAirDate:601",
+        "to_node": "Episode:601",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_episodes_601"
+        ],
+        "supporting_fields": [
+          "public.episodes.air_date"
+        ],
+        "confidence": 0.8,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_InvoicePaid_evt_demo_paid901",
+        "from_node": "Event:InvoicePaid:evt_demo_paid901",
+        "to_node": "BillingInvoice:in_demo901",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_stripe_event_evt_paid901"
+        ],
+        "supporting_fields": [
+          "stripe.events.type",
+          "stripe.events.created",
+          "stripe.events.data.object.id"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_PaymentSucceeded_evt_demo_pi901",
+        "from_node": "Event:PaymentSucceeded:evt_demo_pi901",
+        "to_node": "PaymentAttempt:pi_demo901",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_stripe_event_evt_pi901"
+        ],
+        "supporting_fields": [
+          "stripe.events.type",
+          "stripe.events.created",
+          "stripe.events.data.object.id"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_CRMCallLogged_9201",
+        "from_node": "Event:CRMCallLogged:9201",
+        "to_node": "CRMContact:7001",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_hubspot_call_9201"
+        ],
+        "supporting_fields": [
+          "hubspot.calls.properties.hs_timestamp",
+          "hubspot.calls.properties.hs_call_title"
+        ],
+        "confidence": 0.98,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_RELATED_Event_CRMCallLogged_9201_CRMDeal_9001",
+        "from_node": "Event:CRMCallLogged:9201",
+        "to_node": "CRMDeal:9001",
+        "edge_type": "event_related_to",
+        "edge_class": "event_context",
+        "resolution_status": "source_associated_entity",
+        "evidence_refs": [
+          "src_hubspot_call_9201"
+        ],
+        "confidence": 0.98,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_SupportCommentCreated_3001_comment_1",
+        "from_node": "Event:SupportCommentCreated:3001-comment-1",
+        "to_node": "SupportTicket:3001",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_zendesk_comment_3001_1"
+        ],
+        "supporting_fields": [
+          "zendesk.ticket_comments.created_at",
+          "zendesk.ticket_comments.author_id"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_ACTOR_Event_SupportCommentCreated_3001_comment_1",
+        "from_node": "Event:SupportCommentCreated:3001-comment-1",
+        "to_node": "SupportUser:101",
+        "edge_type": "performed_by",
+        "edge_class": "event_context",
+        "resolution_status": "source_reference_observed",
+        "evidence_refs": [
+          "src_zendesk_comment_3001_1"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_SupportCommentCreated_3001_comment_2",
+        "from_node": "Event:SupportCommentCreated:3001-comment-2",
+        "to_node": "SupportTicket:3001",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_zendesk_comment_3001_2"
+        ],
+        "supporting_fields": [
+          "zendesk.ticket_comments.created_at",
+          "zendesk.ticket_comments.author_id"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_ACTOR_Event_SupportCommentCreated_3001_comment_2",
+        "from_node": "Event:SupportCommentCreated:3001-comment-2",
+        "to_node": "SupportAgent:42",
+        "edge_type": "performed_by",
+        "edge_class": "event_context",
+        "resolution_status": "source_reference_observed",
+        "evidence_refs": [
+          "src_zendesk_comment_3001_2"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      },
+      {
+        "edge_id": "EDGE_SUBJECT_Event_SupportTicketStatusChanged_3001_audit_1",
+        "from_node": "Event:SupportTicketStatusChanged:3001-audit-1",
+        "to_node": "SupportTicket:3001",
+        "edge_type": "event_about",
+        "edge_class": "event_context",
+        "resolution_status": "resolved_within_source_instance",
+        "evidence_refs": [
+          "src_zendesk_audit_3001"
+        ],
+        "supporting_fields": [
+          "zendesk.ticket_audits.events[0].field_name",
+          "zendesk.ticket_audits.events[0].previous_value",
+          "zendesk.ticket_audits.events[0].value",
+          "zendesk.ticket_audits.created_at"
+        ],
+        "confidence": 0.99,
+        "synthetic_fixture": true
+      }
+    ]
+  },
+  "lineage_policy": {
+    "all_derived_nodes_should_retain": "source_record_refs and/or Layer-1 entity/event IDs",
+    "all_derived_edges_should_retain": "Layer-1 relationship/event/source evidence refs",
+    "reprocessing": "Recompute affected Brain outputs when upstream Layer-1 evidence changes; do not overwrite Layer-1 facts."
+  }
+}
