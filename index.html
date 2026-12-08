@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b14" />
+    <title>Cortex — 3D Knowledge Graph</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">✳</div>
+          <div><div class="brand-name">CORTEX <span>GRAPH</span></div><div class="brand-sub">KNOWLEDGE EXPLORER</div></div>
+        </div>
+        <div class="header-status"><span class="live-dot"></span><span id="dataset-status">LOADING GRAPH</span><span class="status-divider"></span><span id="counts">— NODES · — EDGES</span></div>
+        <button id="reset-view" class="ghost-btn" title="Reset camera and filters">Reset view ↺</button>
+      </header>
+
+      <main class="workspace">
+        <section class="visual-stage">
+          <div id="graph"></div>
+          <div class="stage-vignette"></div>
+          <div class="stage-heading"><div class="eyebrow">SYSTEM MAP / 01</div><h1>Knowledge universe</h1><p>Explore entities, events, and evidence connections.</p></div>
+          <div class="stage-bottom-left">
+            <span class="key-item"><i class="key-dot blue"></i>Identity & people</span>
+            <span class="key-item"><i class="key-dot violet"></i>Content</span>
+            <span class="key-item"><i class="key-dot green"></i>Finance</span>
+            <span class="key-item"><i class="key-dot orange"></i>CRM & support</span>
+            <span class="key-item"><i class="key-dot cyan"></i>Events</span>
+          </div>
+          <div class="stage-bottom-right"><span class="mouse-icon">⤢</span> DRAG TO ROTATE · SCROLL TO ZOOM</div>
+          <div id="empty-state" class="empty-state hidden">No nodes match these filters.<br><button id="clear-filters" class="small-btn">Clear filters</button></div>
+          <div class="graph-tools">
+            <button id="zoom-in" title="Zoom in">＋</button><button id="zoom-out" title="Zoom out">−</button><button id="fit-graph" title="Fit graph">⌗</button>
+          </div>
+        </section>
+
+        <aside class="control-panel">
+          <section class="panel-section search-section">
+            <div class="section-title">FIND A NODE <span>⌕</span></div>
+            <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search entities, events..." autocomplete="off" /><kbd>↵</kbd></div>
+            <div id="search-results" class="search-results hidden"></div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-title">GRAPH LAYERS <span class="section-count">04</span></div>
+            <label class="toggle-row"><span><i class="toggle-dot solid"></i><span><b>Source relationships</b><small>Observed within source evidence</small></span></span><input type="checkbox" id="toggle-source" checked><i class="switch"></i></label>
+            <label class="toggle-row"><span><i class="toggle-dot dashed"></i><span><b>Identity candidates</b><small>Pending — never auto-merged</small></span></span><input type="checkbox" id="toggle-identity" checked><i class="switch"></i></label>
+            <label class="toggle-row"><span><i class="toggle-dot event"></i><span><b>Event context</b><small>Subjects, actors, event links</small></span></span><input type="checkbox" id="toggle-event" checked><i class="switch"></i></label>
+            <label class="toggle-row"><span><i class="toggle-dot unresolved"></i><span><b>Unresolved references</b><small>Referenced, not resolved entities</small></span></span><input type="checkbox" id="toggle-unresolved" checked><i class="switch"></i></label>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-title">SEMANTIC CLUSTERS <span class="section-count">05</span></div>
+            <div class="cluster-list">
+              <label class="cluster-row"><span class="cluster-color c-blue"></span><span>Identity & people<small>User · Profile · Device · Contact</small></span><input type="checkbox" class="cluster-filter" value="identity" checked></label>
+              <label class="cluster-row"><span class="cluster-color c-violet"></span><span>Content & engagement<small>Title · Episode · Watch session</small></span><input type="checkbox" class="cluster-filter" value="content" checked></label>
+              <label class="cluster-row"><span class="cluster-color c-green"></span><span>Subscription & finance<small>Plan · Payment · Invoice</small></span><input type="checkbox" class="cluster-filter" value="finance" checked></label>
+              <label class="cluster-row"><span class="cluster-color c-orange"></span><span>CRM & sales<small>Company · Contact · Deal</small></span><input type="checkbox" class="cluster-filter" value="crm" checked></label>
+              <label class="cluster-row"><span class="cluster-color c-red"></span><span>Customer support<small>Ticket · Organization · Agent</small></span><input type="checkbox" class="cluster-filter" value="support" checked></label>
+            </div>
+          </section>
+
+          <section class="panel-section selected-section">
+            <div class="section-title">NODE INSPECTOR <span class="section-count">DETAILS</span></div>
+            <div id="inspector-empty" class="inspector-empty"><div class="inspector-orb">◎</div><b>Select a node</b><p>Click any point in the graph to inspect its identity, evidence, and relationships.</p></div>
+            <div id="inspector" class="inspector hidden"></div>
+          </section>
+
+          <footer class="panel-footer"><span class="footer-icon">ⓘ</span><span><b>Synthetic demo dataset</b><br>Relationships are from the supplied fixture and are not live-verified.</span></footer>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
